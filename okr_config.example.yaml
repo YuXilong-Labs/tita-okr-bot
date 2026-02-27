@@ -1,0 +1,56 @@
+# tita-okr-bot 配置示例
+# 复制此文件为 okr_config.yaml，并填入你的真实信息
+#
+# 说明:
+#   - okrClassify: 1=承诺型, 2=愿景型（okrType 统一为 1 个人，由脚本固定）
+#   - weight (目标级): 三个目标权重之和需 = 100
+#   - weight (KR级): 同一目标下所有KR权重之和需 = 100
+#   - confidenceIndex: 信心指数 1-10，默认 8
+
+# ── 账号配置 ───────────────────────────────────────
+# user_id / org_id / name / create_id 登录后自动获取，无需填写
+account:
+  # 登录凭据（明文），脚本运行时会自动调用 crypto.py 加密
+  login:
+    username: "your_phone_or_email" # 手机号或邮箱
+    password: "your_password" # 登录密码
+
+objectives:
+  - name: 目标一名称（示例：高标准交付业务需求）
+    okrClassify: 1 # 承诺型
+    weight: 50 # 目标权重（所有目标权重之和 = 100）
+    krs:
+      - name: KR描述（示例：需求交付不逾期）
+        weight: 30 # KR权重（同一目标下所有KR权重之和 = 100）
+        confidenceIndex: 9 # 信心指数 1-10
+      - name: KR描述2
+        weight: 30
+        confidenceIndex: 8
+      - name: KR描述3
+        weight: 20
+        confidenceIndex: 8
+      - name: KR描述4
+        weight: 20
+        confidenceIndex: 8
+
+  - name: 目标二名称（示例：提升性能和用户体验）
+    okrClassify: 2 # 愿景型
+    weight: 30
+    krs:
+      - name: KR描述1
+        weight: 50
+        confidenceIndex: 8
+      - name: KR描述2
+        weight: 50
+        confidenceIndex: 7
+
+  - name: 目标三名称（示例：打造高质量团队）
+    okrClassify: 2 # 愿景型
+    weight: 20
+    krs:
+      - name: KR描述1
+        weight: 50
+        confidenceIndex: 7
+      - name: KR描述2
+        weight: 50
+        confidenceIndex: 8

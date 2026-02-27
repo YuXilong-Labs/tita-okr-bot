@@ -1,0 +1,11 @@
+# 敏感文件，请勿提交到公开仓库
+okr_config.yaml
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 调试文件
+api_response_debug.json
+*.log
